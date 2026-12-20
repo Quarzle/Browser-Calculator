@@ -7,12 +7,22 @@
 	<script defer src="calculator.js"></script>
 	<script defer src="main.js"></script>
 	<link rel="stylesheet" href="style.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
-	<h1>Calculator!</h1>
-	<h2>Enter calculation:</h2>
-	<input type="text" id="lineInput">
-	<button id="submitButton">Enter</button>
-	<div id="output"></div>
+	<h1>Complex Calculator</h1>
+	<div class="panel">
+		<h2>Enter calculation:</h2>
+		<div class="button_box">
+			<input type="text" id="lineInput">
+			<button id="submitButton">Enter</button>
+		</div>
+		<div id="output" class="output"></div>
+	</div>
+
+	<p class="info">Welcome to my complex number calculator! This calculator parses text input to evaluate expressions with complex numbers. Some expressions and constants are supported. To see the full list of supported features, visit the <a href="#">readme</a> </a></p>
 </body>
 </html>
