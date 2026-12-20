@@ -180,7 +180,7 @@ class Complex {
 		let real = round(this.real, 12);
 		let imaginary = round(this.imaginary, 12);
 
-		// real = (Math.abs(real) < 1e-10) ? 0 : real;
+		real = (Math.abs(real) < 1e-10) ? 0 : real;
 		imaginary = (Math.abs(imaginary) < 1e-10) ? 0 : imaginary;
 
 		if (imaginary == 0) {
