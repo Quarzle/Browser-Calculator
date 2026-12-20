@@ -105,11 +105,15 @@ class Complex {
 	}
 	
 	ln() {
+		const real = this.real === 0 ? 0 : this.real;
+		const imaginary = this.imaginary === 0 ? 0 : this.imaginary;
+
 		return new Complex(
-			Math.log(this.abs()),
-			Math.atan2(this.imaginary, this.real)
+			Math.log(Math.hypot(real, imaginary)),
+			Math.atan2(imaginary, real)
 		);
 	}
+
 
 	exp() {
 		const scale = Math.exp(this.real);
