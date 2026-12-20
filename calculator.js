@@ -37,7 +37,19 @@ class Calculator {
 
 				switch (node.op) {
 					case "NEG": return value.neg();
+					case "SQRT": return value.pow(new Complex(0.5, 0));
+					case "LN": return value.ln();
+					case "SIN": return value.sin();
+					case "COS": return value.cos();
+					case "TAN": return value.tan();
+					case "ASIN": return value.asin();
+					case "ACOS": return value.acos();
+					case "ATAN": return value.atan();
 					case "ABS": return new Complex(value.abs(), 0);
+					case "RE": return new Complex(value.real, 0);
+					case "IM": return new Complex(value.imaginary, 0);
+					case "CIS": return new Complex(Math.cos(value.real), Math.sin(value.real));
+
 					default: throw new Error(`Unknown unary operator: ${node.op}`);
 				}
 			}
@@ -129,9 +141,47 @@ class Complex {
 		return Math.hypot(this.real, this.imaginary);
 	}
 
+	sin() {
+		return new Complex(
+			Math.sin(this.real) * Math.cosh(this.imaginary),
+			Math.cos(this.real) * Math.sinh(this.imaginary)
+		);
+	}
+
+	cos() {
+		return new Complex(
+			Math.cos(this.real) * Math.cosh(this.imaginary),
+			-Math.sin(this.real) * Math.sinh(this.imaginary)
+		);
+	}
+
+	tan() {
+		return this.sin().div(this.cos());
+	}
+
+	asin() {
+		const inside_sqrt = (new Complex(1, 0)).sub(this.mul(this)).pow(new Complex(0.5, 0));
+		const ln_result = (new Complex(0, 1)).mul(this).add(inside_sqrt).ln();
+		return new Complex(ln_result.imaginary, -ln_result.real);
+	}
+
+	acos() {
+		return (new Complex(Math.PI / 2, 0)).sub(this.asin());
+	}
+
+	atan() {
+		const iz = (new Complex(0, 1)).mul(this);
+		const numerator = (new Complex(1, 0)).add(iz).ln().sub((new Complex(1, 0)).sub(iz).ln());
+
+		return new Complex(numerator.imaginary / 2, -numerator.real / 2);
+	}
+
 	format() {
-		const real = round(this.real, 14);
-		const imaginary = round(this.imaginary, 14);
+		let real = round(this.real, 12);
+		let imaginary = round(this.imaginary, 12);
+
+		// real = (Math.abs(real) < 1e-10) ? 0 : real;
+		imaginary = (Math.abs(imaginary) < 1e-10) ? 0 : imaginary;
 
 		if (imaginary == 0) {
 			return ""+real.toString();
