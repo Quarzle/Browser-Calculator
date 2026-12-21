@@ -218,7 +218,7 @@ class Complex {
 			const places = digits - 1 - Math.floor(Math.log10(Math.abs(value)));
 			const factor = 10 ** places;
 
-			return places >= 0 ? Math.round(value * factor) / factor : Math.round(value / (10 ** -places));
+			return places >= 0 ? Math.round(value * factor) / factor : Math.round(value / (10 ** -places)) * (10 ** -places);
 		}
 	}
 }
