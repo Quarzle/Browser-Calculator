@@ -1,6 +1,6 @@
 <h1>Complex number calculator</h1>
 <p>This is a website for a complex number calculator. Enter an equation in plain text and the calculator parses and evaluates using Javascript. (No libraries)</p>
-<p>Various functions and constants are supported, along with implicit multiplication. (Eg. 2(3+4) is evaluated as 2*(3+4)) Below are the full lists, and all functions and constants are not case sensitive.</p>
+<p>Various functions and constants are supported, along with implicit multiplication. (Eg. 2(3+4) is evaluated as 2*(3+4)) Below are the full lists, and all functions and constants are not case sensitive. Using 'ans' in the equation will use the result of the previous equation.</p>
 
 <h2>Supported constants:</h2>
 <ul>

@@ -62,7 +62,8 @@ class Calculator {
 	evaluateExpression(text, vars = this.vars, ans = this.ans) {
 		const parser = new Parser(new Lexer(text));
 		const ast = parser.parse();
-		return this.evaluateAST(ast, vars, ans);
+		this.ans = this.evaluateAST(ast, vars, ans);
+		return this.ans;
 	}
 	
 	setVariable(varName, value) {
